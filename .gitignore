@@ -39,3 +39,16 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Claude / handoff artifacts (don't want these in the repo)
+.claude/
+CLAUDE.md
+AGENTS.md
+
+# zips and one-off scripts
+*.zip
+src-backup-*/
+booksquare-orders-printer-screens/
+install-screens.sh
+rn-*.sh
+HANDOFF-*.md

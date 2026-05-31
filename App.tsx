@@ -1,20 +1,35 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+/**
+ * BookSquare Mobile — Entry Point
+ *
+ * Wraps with AuthProvider → SyncProvider → OfflineBanner → RootNavigator.
+ * Sync starts automatically after login and on connectivity changes.
+ */
 
-export default function App() {
+import React from "react";
+import { StatusBar, View } from "react-native";
+import { AuthProvider } from "./src/contexts/AuthContext";
+import { SyncProvider, useSyncContext } from "./src/contexts/SyncContext";
+import { RootNavigator } from "./src/navigation";
+import { OfflineBanner } from "./src/components";
+import { Colors } from "./src/constants/theme";
+
+function AppInner() {
+  const { isOnline } = useSyncContext();
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+    <View style={{ flex: 1 }}>
+      <OfflineBanner visible={!isOnline} />
+      <RootNavigator />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <AuthProvider>
+      <SyncProvider>
+        <StatusBar barStyle="dark-content" backgroundColor={Colors.surface} />
+        <AppInner />
+      </SyncProvider>
+    </AuthProvider>
+  );
+}
